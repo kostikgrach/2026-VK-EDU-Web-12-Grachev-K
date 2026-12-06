@@ -1,0 +1,18 @@
+{% load static %}
+<article class="question-card" data-id="{{ question.id }}">
+  {% include 'questions/includes/vote.html' with votes=question.votes %}
+  <div class="question-body">
+    <div class="author">
+      <img src="{% static question.avatar %}" alt="Аватар: {{ question.author }}" width="28" height="28">
+      <span>{{ question.author }}</span><time>{{ question.time }}</time>
+    </div>
+    {% if detail %}<h1>{{ question.title }}</h1>{% else %}<h2><a href="{% url 'questions:question' question.id %}">{{ question.title }}</a></h2>{% endif %}
+    <p>{{ question.text }}</p>
+    <div class="card-bottom">
+      <div class="tags">
+        {% for tag in question.tags %}<a class="tag" href="{% url 'questions:tag' tag %}">{{ tag }}</a>{% endfor %}
+      </div>
+      <a class="answer-link" href="{% url 'questions:question' question.id %}#answers">Ответов: {{ question.answers }}</a>
+    </div>
+  </div>
+</article>

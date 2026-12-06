@@ -1,0 +1,9 @@
+{% load static %}
+<article class="question-card answer-card {% if answer.accepted %}accepted{% endif %}" data-answer="{{ answer.id }}">
+  {% include 'questions/includes/vote.html' with votes=answer.votes %}
+  <div class="question-body">
+    <div class="author"><img src="{% static answer.avatar %}" width="28" height="28" alt="Аватар: {{ answer.author }}"><span>{{ answer.author }}</span><time>{{ answer.time }}</time></div>
+    <p>{{ answer.text }}</p>
+    <button type="button" class="accept-button" aria-pressed="{{ answer.accepted|yesno:'true,false' }}">{% if answer.accepted %}✓ Ответ принят{% else %}Отметить решением{% endif %}</button>
+  </div>
+</article>

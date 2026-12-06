@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}С возвращением · НейроФорум{% endblock %}
+{% block content %}
+
+        <a class="back-link" href="{% url 'questions:index' %}">Все обсуждения</a>
+        <div class="page-heading">
+          <div class="eyebrow">НЕЙРОФОРУМ / С ВОЗВРАЩЕНИЕМ</div>
+          <h1>С возвращением</h1>
+          <p>Войдите, чтобы участвовать в обсуждениях.</p>
+        </div>
+        <section class="form-panel">
+          <form data-kind="login" method="post" novalidate>{% csrf_token %}
+            <div
+              class="alert alert-danger form-error"
+              role="alert"
+              hidden
+            ></div>
+            <div
+              class="alert alert-success form-success"
+              role="status"
+              hidden
+            ></div>
+            <div class="field">
+              <label for="email" class="form-label">Электронная почта</label
+              ><input
+                id="email"
+                name="email"
+                class="form-control"
+                required
+                type="email"
+                maxlength="254"
+                value=""
+                aria-describedby="email-hint email-error"
+              />
+              <div class="form-text" id="email-hint">
+                Например, name@example.com
+              </div>
+              <div class="invalid-feedback" id="email-error"></div>
+            </div>
+            <div class="field">
+              <label for="password" class="form-label">Пароль</label
+              ><input
+                id="password"
+                name="password"
+                class="form-control"
+                required
+                type="password"
+                maxlength="128"
+                value=""
+                aria-describedby="password-hint password-error"
+                autocomplete="new-password"
+              />
+              <div class="form-text" id="password-hint">
+                Введите пароль от своего аккаунта.
+              </div>
+              <div class="invalid-feedback" id="password-error"></div>
+            </div>
+            <button class="btn btn-primary" type="submit">Войти</button>
+            <p class="form-bottom">
+              Первый раз здесь? <a href="{% url 'core:signup' %}">Зарегистрироваться</a>
+            </p>
+          </form>
+        </section>
+      
+{% endblock %}

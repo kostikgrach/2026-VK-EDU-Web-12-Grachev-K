@@ -1,0 +1,28 @@
+{% load static %}
+<aside class="sidebar" aria-label="Сообщество">
+  <section class="side-panel">
+    <div class="eyebrow">НАВИГАЦИЯ ПО ТЕМАМ</div>
+    <h2>Популярные теги</h2>
+    <div class="tags">
+      {% for tag in popular_tags %}
+        <a class="tag" href="{% url 'questions:tag' tag %}">{{ tag }}</a>
+      {% endfor %}
+    </div>
+    <p class="muted small mt-3 mb-0">Найдите обсуждения по своему интересу.</p>
+  </section>
+  <section class="side-panel">
+    <div class="side-heading"><h2>Лучшие участники</h2><span class="small muted">за неделю</span></div>
+    {% for member in best_members %}
+      <div class="member">
+        <img src="{% static member.avatar %}" width="38" height="38" alt="">
+        <div><span>{{ member.name }}</span><small>{{ member.score }} репутации</small></div>
+        <span class="rank">{{ forloop.counter }}</span>
+      </div>
+    {% endfor %}
+  </section>
+  <section class="community-note">
+    <span class="spark" aria-hidden="true">✳</span><h2>Умнее — вместе.</h2>
+    <p>Делитесь опытом, задавайте вопросы и помогайте другим разобраться в ИИ.</p>
+    <a href="{% url 'questions:ask' %}">Начать обсуждение</a>
+  </section>
+</aside>

@@ -1,0 +1,29 @@
+{% load static %}
+<header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="{% url 'questions:index' %}"
+          ><img
+            src="{% static 'core/img/favicon.svg' %}"
+            width="36"
+            height="36"
+            alt=""
+          />Нейро<span>Форум</span></a
+        >
+        <form class="search" action="{% url 'questions:index' %}" role="search">
+          <label class="visually-hidden" for="search">Поиск вопросов</label
+          ><input
+            id="search"
+            name="q"
+            type="search"
+            placeholder="Найти вопрос об ИИ…"
+            maxlength="150" value="{{ search_query|default:'' }}"
+          /><button aria-label="Искать" type="submit">⌕</button>
+        </form>
+        <a class="btn btn-primary ask-button" href="{% url 'questions:ask' %}">Задать вопрос</a>
+        {% if demo_user %}
+<div class="user-auth"><img src="{% static 'core/img/avatar-0.svg' %}" width="34" height="34" alt="Ваш аватар"><div><a href="{% url 'core:profile' %}">Константин</a><a class="muted small" href="{% url 'questions:index' %}">Выйти</a></div></div>
+{% else %}<div class="auth-links">
+          <a href="{% url 'core:login' %}">Войти</a><a href="{% url 'core:signup' %}">Регистрация</a>
+        </div>{% endif %}
+      </div>
+    </header>
