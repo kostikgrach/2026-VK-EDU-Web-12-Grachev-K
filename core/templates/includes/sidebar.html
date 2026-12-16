@@ -5,7 +5,7 @@
     <h2>Популярные теги</h2>
     <div class="tags">
       {% for tag in popular_tags %}
-        <a class="tag" href="{% url 'questions:tag' tag %}">{{ tag }}</a>
+        <a class="tag" href="{{ tag.get_absolute_url }}">{{ tag }}</a>
       {% endfor %}
     </div>
     <p class="muted small mt-3 mb-0">Найдите обсуждения по своему интересу.</p>
@@ -14,8 +14,8 @@
     <div class="side-heading"><h2>Лучшие участники</h2><span class="small muted">за неделю</span></div>
     {% for member in best_members %}
       <div class="member">
-        <img src="{% static member.avatar %}" width="38" height="38" alt="">
-        <div><span>{{ member.name }}</span><small>{{ member.score }} репутации</small></div>
+        <img src="{{ member.avatar_url }}" width="38" height="38" alt="">
+        <div><span>{{ member.display_name }}</span><small>{{ member.reputation }} репутации</small></div>
         <span class="rank">{{ forloop.counter }}</span>
       </div>
     {% endfor %}

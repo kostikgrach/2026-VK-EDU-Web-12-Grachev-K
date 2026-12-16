@@ -10,7 +10,8 @@
           <p>Пусть сообщество узнает вас поближе.</p>
         </div>
         <section class="form-panel">
-          <form data-kind="profile" method="post" novalidate>{% csrf_token %}
+          <p class="form-text">Версия для чтения: отправка формы пока недоступна.</p>
+<form data-kind="profile" method="post" novalidate>{% csrf_token %}
             <div
               class="alert alert-danger form-error"
               role="alert"
@@ -84,7 +85,7 @@
               </div>
               <div class="invalid-feedback" id="avatar-error"></div>
             </div>
-            <button class="btn btn-primary" type="submit">
+            <button class="btn btn-primary" type="button" disabled>
               Сохранить изменения
             </button>
           </form>

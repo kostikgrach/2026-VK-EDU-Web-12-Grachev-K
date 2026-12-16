@@ -18,3 +18,7 @@ venv/
 /static/
 .pytest_cache/
 .coverage
+
+.env.*
+!.env.example
+/work/

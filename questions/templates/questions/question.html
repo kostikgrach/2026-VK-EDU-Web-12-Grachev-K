@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 {% block title %}{{ question.title }} · НейроФорум{% endblock %}
-{% block scripts %}<script src="{% static 'questions/js/voting.js' %}" defer></script>{% endblock %}
+{% block scripts %}{% endblock %}
 {% block content %}
 <a class="back-link" href="{% url 'questions:index' %}">Все обсуждения</a>
 <div class="detail-label eyebrow">ВОПРОС СООБЩЕСТВУ</div>

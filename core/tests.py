@@ -1,4 +1,4 @@
-from django.test import RequestFactory, SimpleTestCase
+from django.test import RequestFactory, SimpleTestCase, TestCase
 from django.urls import reverse
 
 from .utils import paginate
@@ -32,7 +32,7 @@ class PaginationTests(SimpleTestCase):
         self.assertEqual(list(page), [])
 
 
-class UserPageTests(SimpleTestCase):
+class UserPageTests(TestCase):
     def test_forms_use_shared_layout_and_namespaced_templates(self):
         for name in ("login", "signup", "profile"):
             with self.subTest(name=name):

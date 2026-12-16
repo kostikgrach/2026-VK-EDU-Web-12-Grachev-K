@@ -1,9 +1,9 @@
 {% load static %}
 <article class="question-card answer-card {% if answer.accepted %}accepted{% endif %}" data-answer="{{ answer.id }}">
-  {% include 'questions/includes/vote.html' with votes=answer.votes %}
+  {% include 'questions/includes/vote.html' with votes=answer.rating %}
   <div class="question-body">
-    <div class="author"><img src="{% static answer.avatar %}" width="28" height="28" alt="Аватар: {{ answer.author }}"><span>{{ answer.author }}</span><time>{{ answer.time }}</time></div>
+    <div class="author"><img src="{{ answer.avatar_url }}" width="28" height="28" alt="Аватар: {{ answer.author_name }}"><span>{{ answer.author_name }}</span><time>{{ answer.created_at|timesince }} назад</time></div>
     <p>{{ answer.text }}</p>
-    <button type="button" class="accept-button" aria-pressed="{{ answer.accepted|yesno:'true,false' }}">{% if answer.accepted %}✓ Ответ принят{% else %}Отметить решением{% endif %}</button>
+    <button type="button" class="accept-button" disabled aria-pressed="{{ answer.accepted|yesno:'true,false' }}">{% if answer.accepted %}✓ Ответ принят{% else %}Отметить решением{% endif %}</button>
   </div>
 </article>

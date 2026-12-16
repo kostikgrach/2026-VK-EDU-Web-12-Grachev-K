@@ -3,7 +3,8 @@
           <p class="muted">
             Поделитесь решением и объясните, почему оно работает.
           </p>
-          <form data-kind="answer" method="post" novalidate>{% csrf_token %}
+          <p class="form-text">Версия для чтения: отправка формы пока недоступна.</p>
+<form data-kind="answer" method="post" novalidate>{% csrf_token %}
             <div
               class="alert alert-danger form-error"
               role="alert"
@@ -31,7 +32,7 @@
               </div>
               <div class="invalid-feedback" id="answer-error"></div>
             </div>
-            <button class="btn btn-primary" type="submit">
+            <button class="btn btn-primary" type="button" disabled>
               Отправить ответ
             </button>
             <p class="form-text mt-3">

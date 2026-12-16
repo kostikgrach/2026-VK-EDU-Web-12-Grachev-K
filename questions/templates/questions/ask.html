@@ -10,7 +10,8 @@
           <p>Опишите задачу. Сообщество поможет найти решение.</p>
         </div>
         <section class="form-panel">
-          <form data-kind="ask" method="post" novalidate>{% csrf_token %}
+          <p class="form-text">Версия для чтения: отправка формы пока недоступна.</p>
+<form data-kind="ask" method="post" novalidate>{% csrf_token %}
             <div
               class="alert alert-danger form-error"
               role="alert"
@@ -72,7 +73,7 @@
               </div>
               <div class="invalid-feedback" id="tags-error"></div>
             </div>
-            <button class="btn btn-primary" type="submit">
+            <button class="btn btn-primary" type="button" disabled>
               Опубликовать вопрос
             </button>
             <p class="form-text mt-3">

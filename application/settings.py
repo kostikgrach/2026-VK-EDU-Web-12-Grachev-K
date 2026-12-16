@@ -6,9 +6,11 @@ from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-load_dotenv(BASE_DIR / ".env")
+load_dotenv(BASE_DIR / os.getenv("DJANGO_ENV_FILE", ".env.local"))
 DEBUG = os.getenv("DJANGO_DEBUG", "1").lower() in {"1", "true", "yes"}
-SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "django-insecure-neuroforum-local-development-only")
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "")
+if not SECRET_KEY:
+    raise ImproperlyConfigured("Укажите DJANGO_SECRET_KEY в .env.local или переменных окружения.")
 if not DEBUG and SECRET_KEY.startswith("django-insecure-"):
     raise ImproperlyConfigured("Укажите DJANGO_SECRET_KEY при отключённом DEBUG.")
 ALLOWED_HOSTS = [host.strip() for host in os.getenv(
@@ -43,7 +45,15 @@ TEMPLATES = [{
 }]
 WSGI_APPLICATION = "application.wsgi.application"
 ASGI_APPLICATION = "application.asgi.application"
-DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}}
+DATABASES = {'default': {
+    'ENGINE': 'django.db.backends.postgresql',
+    'NAME': os.getenv('DB_NAME', 'neuroforum'),
+    'USER': os.getenv('DB_USER', 'neuroforum'),
+    'PASSWORD': os.getenv('DB_PASSWORD', ''),
+    'HOST': os.getenv('DB_HOST', '127.0.0.1'),
+    'PORT': os.getenv('DB_PORT', '5432'),
+    'CONN_MAX_AGE': 60,
+}}
 LANGUAGE_CODE = "ru-ru"
 TIME_ZONE = "Europe/Moscow"
 USE_I18N = True
@@ -53,3 +63,10 @@ STATIC_ROOT = BASE_DIR / "static"
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Toolbar подключается исключительно в режиме разработки.
+if DEBUG:
+    INSTALLED_APPS.append('debug_toolbar')
+    MIDDLEWARE.insert(0, 'debug_toolbar.middleware.DebugToolbarMiddleware')
+    INTERNAL_IPS = ['127.0.0.1', '::1']
+    DEBUG_TOOLBAR_CONFIG = {'IS_RUNNING_TESTS': False}

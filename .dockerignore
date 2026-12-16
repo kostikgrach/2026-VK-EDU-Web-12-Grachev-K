@@ -9,3 +9,6 @@ __pycache__
 static
 media
 node_modules
+.env.*
+!.env.example
+work
