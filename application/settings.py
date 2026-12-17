@@ -1,5 +1,6 @@
 """Настройки учебного проекта. Локальные переменные читаются из .env."""
 import os
+import sys
 from pathlib import Path
 
 from django.core.exceptions import ImproperlyConfigured
@@ -80,3 +81,53 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
+
+# Redis: отдельные логические БД для кеша, очереди, расписания и результатов.
+REDIS_HOST = os.getenv('REDIS_HOST', '127.0.0.1')
+REDIS_PORT = int(os.getenv('REDIS_PORT', '56379'))
+REDIS_CACHE_DB = int(os.getenv('REDIS_CACHE_DB', '0'))
+REDIS_BROKER_DB = int(os.getenv('REDIS_BROKER_DB', '1'))
+REDIS_BEAT_DB = int(os.getenv('REDIS_BEAT_DB', '2'))
+REDIS_RESULT_DB = int(os.getenv('REDIS_RESULT_DB', '3'))
+
+def redis_url(db):
+    return f'redis://{REDIS_HOST}:{REDIS_PORT}/{db}'
+
+CACHES = {'default': {
+    'BACKEND': 'django_redis.cache.RedisCache',
+    'LOCATION': redis_url(REDIS_CACHE_DB),
+    'TIMEOUT': 600,
+    'OPTIONS': {'CLIENT_CLASS': 'django_redis.client.DefaultClient',
+                'IGNORE_EXCEPTIONS': True, 'SOCKET_CONNECT_TIMEOUT': 1, 'SOCKET_TIMEOUT': 1},
+}}
+CELERY_BROKER_URL = redis_url(REDIS_BROKER_DB)
+CELERY_RESULT_BACKEND = redis_url(REDIS_RESULT_DB)
+CELERY_BEAT_SCHEDULER = 'redbeat.RedBeatScheduler'
+CELERY_REDBEAT_REDIS_URL = redis_url(REDIS_BEAT_DB)
+CELERY_TIMEZONE = TIME_ZONE
+CELERY_TASK_SERIALIZER = 'json'
+CELERY_ACCEPT_CONTENT = ['json']
+CELERY_TASK_PUBLISH_RETRY = False
+CELERY_BROKER_TRANSPORT_OPTIONS = {'socket_connect_timeout': 2, 'socket_timeout': 2}
+SIDEBAR_REFRESH_SECONDS = int(os.getenv('SIDEBAR_REFRESH_SECONDS', '300'))
+CELERY_BEAT_SCHEDULE = {
+    'popular-tags': {'task': 'core.tasks.refresh_popular_tags', 'schedule': SIDEBAR_REFRESH_SECONDS},
+    'best-members': {'task': 'core.tasks.refresh_best_members', 'schedule': SIDEBAR_REFRESH_SECONDS},
+}
+CENTRIFUGO_API_URL = os.getenv('CENTRIFUGO_API_URL', 'http://127.0.0.1:58000/api/publish')
+CENTRIFUGO_API_KEY = os.getenv('CENTRIFUGO_API_KEY', '')
+CENTRIFUGO_TOKEN_SECRET = os.getenv('CENTRIFUGO_TOKEN_SECRET', '')
+CENTRIFUGO_WS_PATH = os.getenv('CENTRIFUGO_WS_PATH', '/connection/websocket')
+EMAIL_BACKEND = os.getenv('EMAIL_BACKEND', 'django.core.mail.backends.smtp.EmailBackend')
+EMAIL_HOST = os.getenv('EMAIL_HOST', '127.0.0.1')
+EMAIL_PORT = int(os.getenv('EMAIL_PORT', '11025'))
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', '')
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
+EMAIL_USE_TLS = os.getenv('EMAIL_USE_TLS', '0').lower() in {'1', 'true', 'yes'}
+EMAIL_TIMEOUT = 5
+DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', 'forum@neuroforum.local')
+SITE_URL = os.getenv('SITE_URL', 'http://127.0.0.1:8001').rstrip('/')
+# Тесты не зависят от запущенных Redis и SMTP.
+if 'test' in sys.argv:
+    CACHES = {'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache'}}
+    EMAIL_BACKEND = 'django.core.mail.backends.locmem.EmailBackend'

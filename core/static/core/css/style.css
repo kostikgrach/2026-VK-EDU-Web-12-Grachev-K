@@ -875,3 +875,11 @@ a {
 .user-auth a { overflow-wrap: anywhere; }
 .user-auth img, .author img { object-fit: cover; flex-shrink: 0; }
 @media (max-width: 480px) { .user-auth { max-width: 100%; } }
+
+/* Подсказки не изменяют размеры шапки. */
+.search { position: relative; }
+.search-suggestions { position: absolute; top: 100%; left: 0; right: 0; z-index: 30;
+  margin: 6px 0 0; padding: 6px; list-style: none; background: white;
+  border: 1px solid #ddd; border-radius: 10px; box-shadow: 0 8px 24px #0002; }
+.search-suggestions a { display: block; padding: 10px; color: #202533; text-decoration: none; }
+.search-suggestions a:hover, .search-suggestions a:focus { background: #edf4ff; border-radius: 6px; }

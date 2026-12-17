@@ -4,7 +4,8 @@
     <a class="brand" href="{% url 'questions:index' %}"><img src="{% static 'core/img/favicon.svg' %}" width="36" height="36" alt="">Нейро<span>Форум</span></a>
     <form class="search" action="{% url 'questions:index' %}" method="get" role="search">
       <label class="visually-hidden" for="search">Поиск вопросов</label>
-      <input id="search" name="q" type="search" placeholder="Найти вопрос об ИИ…" maxlength="150" value="{{ search_query|default:'' }}">
+      <input id="search" autocomplete="off" aria-autocomplete="list" aria-controls="search-suggestions" aria-expanded="false" data-suggestions-url="{% url 'questions:suggestions' %}" name="q" type="search" placeholder="Найти вопрос об ИИ…" maxlength="150" value="{{ search_query|default:'' }}">
+      <ul id="search-suggestions" class="search-suggestions" aria-label="Найденные вопросы" hidden></ul>
       <button aria-label="Искать" type="submit">⌕</button>
     </form>
     {% if user.is_authenticated %}

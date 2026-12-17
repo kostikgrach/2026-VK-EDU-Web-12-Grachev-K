@@ -138,8 +138,8 @@ class ForumViewsTests(TestCase):
                 self.assertEqual(self.client.get(path, {'page': value}).context['page_obj'].number, 1)
 
     def test_search_keeps_query_and_escapes_html(self):
-        response = self.client.get('/', {'q': 'Как'})
-        self.assertContains(response, '?page=2&amp;q=%D0%9A%D0%B0%D0%BA')
+        response = self.client.get('/', {'q': 'RAG'})
+        self.assertContains(response, '?page=2&amp;q=RAG')
         escaped = self.client.get('/', {'q': '<script>alert(1)</script>'})
         self.assertNotContains(escaped, '<script>alert(1)</script>')
         self.assertContains(escaped, '&lt;script&gt;')
@@ -156,6 +156,7 @@ class ForumViewsTests(TestCase):
 
     def test_list_and_answer_query_counts_do_not_grow_with_page_size(self):
         for path in ('/', '/hot/', '/tag/rag/', self.question.get_absolute_url()):
+            self.client.get(path)  # Прогреть общий кеш правой колонки.
             counts = []
             for size in (1, 10):
                 with patch('questions.views.paginate', side_effect=lambda qs, request: paginate(qs, request, per_page=size)):

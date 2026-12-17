@@ -67,6 +67,8 @@ class AnswerForm(StyledFormMixin, forms.ModelForm):
             with transaction.atomic():
                 Profile.objects.get_or_create(user=self.user)
                 answer.save()
+                from .notifications import notify_answer
+                transaction.on_commit(lambda: notify_answer(answer.pk), robust=True)
         return answer
 
 

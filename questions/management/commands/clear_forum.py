@@ -1,4 +1,5 @@
 from django.contrib.auth import get_user_model
+from django.core.cache import cache
 from django.core.management.base import BaseCommand, CommandError
 from django.db import DEFAULT_DB_ALIAS, DatabaseError, connections, transaction
 
@@ -54,6 +55,8 @@ class Command(BaseCommand):
                     is_staff=False, is_superuser=False,
                 ).delete()
                 Profile.objects.using(database).update(reputation=0)
+                from core.sidebar import BEST_MEMBERS_KEY, POPULAR_TAGS_KEY
+                transaction.on_commit(lambda: cache.delete_many([BEST_MEMBERS_KEY, POPULAR_TAGS_KEY]), using=database)
         except DatabaseError as exc:
             raise CommandError(
                 'Очистка не выполнена; изменения отменены. '

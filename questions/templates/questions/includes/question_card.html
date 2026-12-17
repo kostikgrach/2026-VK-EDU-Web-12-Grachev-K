@@ -12,7 +12,7 @@
       <div class="tags">
         {% for tag in question.tags.all %}<a class="tag" href="{{ tag.get_absolute_url }}">{{ tag }}</a>{% endfor %}
       </div>
-      <a class="answer-link" href="{{ question.get_absolute_url }}#answers">Ответов: {{ question.answer_count }}</a>
+      <a class="answer-link" href="{{ question.get_absolute_url }}#answers">Ответов: <span{% if detail %} data-question-answer-total{% endif %}>{{ question.answer_count }}</span></a>
     </div>
   </div>
 </article>

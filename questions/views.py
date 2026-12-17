@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import redirect_to_login
 from django.shortcuts import get_object_or_404, redirect, render
@@ -42,7 +43,7 @@ def question(request, question_id):
         return redirect(form.save())
     return render(request, 'questions/question.html', {
         'question': item, 'page_obj': paginate(Answer.objects.for_question(item).with_vote(request.user), request),
-        'form': form,
+        'form': form, 'websocket_path': settings.CENTRIFUGO_WS_PATH,
     })
 
 

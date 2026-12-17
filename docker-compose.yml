@@ -16,6 +16,7 @@ services:
       retries: 10
   web:
     build: .
+    image: neuroforum:local
     env_file:
       - .env.docker
     environment:
@@ -47,6 +48,8 @@ services:
     depends_on:
       web:
         condition: service_healthy
+      centrifugo:
+        condition: service_started
   nginx-local:
     image: nginx:stable-alpine
     profiles: [local]
@@ -56,7 +59,60 @@ services:
       - ./static:/srv/static:ro
       - ./media:/srv/media:ro
 
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    ports:
+      - "127.0.0.1:${REDIS_PUBLISHED_PORT:-56379}:6379"
+    volumes:
+      - forum_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  celery:
+    build: .
+    image: neuroforum:local
+    env_file: .env.docker
+    volumes:
+      - .:/app
+      - forum_media:/app/media
+    command: celery -A application worker --loglevel=info --concurrency=2
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+  celerybeat:
+    build: .
+    image: neuroforum:local
+    env_file: .env.docker
+    volumes:
+      - .:/app
+    command: celery -A application beat --loglevel=info
+    depends_on:
+      redis:
+        condition: service_healthy
+  centrifugo:
+    image: centrifugo/centrifugo:v6
+    command: centrifugo -c /centrifugo/config.json
+    environment:
+      CENTRIFUGO_CLIENT_TOKEN_HMAC_SECRET_KEY: ${CENTRIFUGO_TOKEN_SECRET:?Set CENTRIFUGO_TOKEN_SECRET}
+      CENTRIFUGO_HTTP_API_KEY: ${CENTRIFUGO_API_KEY:?Set CENTRIFUGO_API_KEY}
+      CENTRIFUGO_CLIENT_ALLOWED_ORIGINS: ${CENTRIFUGO_ALLOWED_ORIGINS:-http://127.0.0.1:8001 http://localhost:8001}
+    ports:
+      - "127.0.0.1:${CENTRIFUGO_PUBLISHED_PORT:-58000}:8000"
+    volumes:
+      - ./centrifugo/config.json:/centrifugo/config.json:ro
+  maildev:
+    image: maildev/maildev:2.2.1
+    ports:
+      - "127.0.0.1:${SMTP_PUBLISHED_PORT:-11025}:1025"
+      - "127.0.0.1:${MAILDEV_WEB_PORT:-11080}:1080"
+
 volumes:
+  forum_redis:
   forum_postgres:
   forum_media:
   forum_static:

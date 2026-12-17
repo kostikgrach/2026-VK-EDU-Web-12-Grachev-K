@@ -1,4 +1,8 @@
+import re
+
 from django.conf import settings
+from django.contrib.postgres.indexes import GinIndex
+from django.contrib.postgres.search import SearchQuery, SearchRank, SearchVector, SearchVectorField
 from django.core.exceptions import ObjectDoesNotExist
 from django.db import models
 from django.db.models import Count, OuterRef, Q, Subquery, Value
@@ -53,7 +57,14 @@ class QuestionQuerySet(models.QuerySet):
 
     def search(self, query):
         query = (query or '').strip()[:150]
-        return self.filter(Q(title__icontains=query) | Q(text__icontains=query)) if query else self
+        if not query:
+            return self
+        words = re.findall(r'\w+', query, flags=re.UNICODE)[:10]
+        if not words:
+            return self.none()
+        search = SearchQuery(' & '.join(word + ':*' for word in words), search_type='raw', config='russian')
+        return self.filter(search_document=search).annotate(
+            search_rank=SearchRank('search_document', search)).order_by('-search_rank', '-pk')
 
 
 class AuthoredModel(models.Model):
@@ -79,6 +90,9 @@ class AuthoredModel(models.Model):
 
 
 class Question(AuthoredModel):
+    search_document = models.GeneratedField(
+        expression=SearchVector('title', 'text', config='russian'),
+        output_field=SearchVectorField(), db_persist=True)
     title = models.CharField('заголовок', max_length=150)
     tags = models.ManyToManyField(Tag, related_name='questions', verbose_name='теги', blank=True)
     objects = QuestionQuerySet.as_manager()
@@ -87,7 +101,8 @@ class Question(AuthoredModel):
         verbose_name = 'вопрос'
         verbose_name_plural = 'вопросы'
         ordering = ['-created_at', '-pk']
-        indexes = [models.Index(fields=['-rating', '-created_at', '-id'], name='question_best_idx')]
+        indexes = [models.Index(fields=['-rating', '-created_at', '-id'], name='question_best_idx'),
+                   GinIndex(fields=['search_document'], name='question_search_gin')]
 
     def get_absolute_url(self):
         return reverse('questions:question', args=[self.pk])

@@ -5,7 +5,7 @@
     <h2>Популярные теги</h2>
     <div class="tags">
       {% for tag in popular_tags %}
-        <a class="tag" href="{{ tag.get_absolute_url }}">{{ tag }}</a>
+        <a class="tag" href="{{ tag.url }}">{{ tag.name }}</a>
       {% endfor %}
     </div>
     <p class="muted small mt-3 mb-0">Найдите обсуждения по своему интересу.</p>
