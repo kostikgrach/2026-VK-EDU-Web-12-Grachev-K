@@ -70,3 +70,13 @@ if DEBUG:
     MIDDLEWARE.insert(0, 'debug_toolbar.middleware.DebugToolbarMiddleware')
     INTERNAL_IPS = ['127.0.0.1', '::1']
     DEBUG_TOOLBAR_CONFIG = {'IS_RUNNING_TESTS': False}
+
+LOGIN_URL = 'core:login'
+LOGIN_REDIRECT_URL = 'questions:index'
+CSRF_FAILURE_VIEW = 'core.views.csrf_failure'
+AUTH_PASSWORD_VALIDATORS = [
+    {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
+]

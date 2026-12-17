@@ -1,3 +1,4 @@
+from django.contrib.auth import get_user_model
 from django.test import RequestFactory, SimpleTestCase, TestCase
 from django.urls import reverse
 
@@ -33,16 +34,22 @@ class PaginationTests(SimpleTestCase):
 
 
 class UserPageTests(TestCase):
+    def setUp(self):
+        self.user = get_user_model().objects.create_user(username='Константин')
+
     def test_forms_use_shared_layout_and_namespaced_templates(self):
         for name in ("login", "signup", "profile"):
             with self.subTest(name=name):
+                if name == 'profile':
+                    self.client.force_login(self.user)
                 response = self.client.get(reverse(f"core:{name}"))
                 self.assertEqual(response.status_code, 200)
                 self.assertTemplateUsed(response, f"core/{name}.html")
                 self.assertTemplateUsed(response, "base.html")
                 self.assertContains(response, 'name="csrfmiddlewaretoken"')
 
-    def test_profile_shows_authorized_layout_demo(self):
+    def test_profile_shows_authorized_user(self):
+        self.client.force_login(self.user)
         response = self.client.get(reverse("core:profile"))
         self.assertContains(response, 'class="user-auth"')
         self.assertContains(response, "Константин")

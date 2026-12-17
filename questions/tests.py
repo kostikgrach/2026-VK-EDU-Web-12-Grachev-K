@@ -103,6 +103,10 @@ class ForumViewsTests(TestCase):
                  ('core:profile', [], 'core/profile.html')]
         for name, args, template in pages:
             with self.subTest(name=name):
+                if name in ('questions:ask', 'core:profile'):
+                    self.client.force_login(self.user)
+                elif name in ('core:login', 'core:signup'):
+                    self.client.logout()
                 response = self.client.get(reverse(name, args=args))
                 self.assertEqual(response.status_code, 200)
                 self.assertTemplateUsed(response, template)

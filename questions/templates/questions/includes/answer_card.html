@@ -1,9 +1,11 @@
 {% load static %}
-<article class="question-card answer-card {% if answer.accepted %}accepted{% endif %}" data-answer="{{ answer.id }}">
-  {% include 'questions/includes/vote.html' with votes=answer.rating %}
+<article id="answer-{{ answer.pk }}" class="question-card answer-card {% if answer.accepted %}accepted{% endif %}" data-answer="{{ answer.pk }}">
+  {% include 'questions/includes/vote.html' with item=answer endpoint='questions:vote_answer' %}
   <div class="question-body">
     <div class="author"><img src="{{ answer.avatar_url }}" width="28" height="28" alt="Аватар: {{ answer.author_name }}"><span>{{ answer.author_name }}</span><time>{{ answer.created_at|timesince }} назад</time></div>
-    <p>{{ answer.text }}</p>
-    <button type="button" class="accept-button" disabled aria-pressed="{{ answer.accepted|yesno:'true,false' }}">{% if answer.accepted %}✓ Ответ принят{% else %}Отметить решением{% endif %}</button>
+    <p>{{ answer.text|linebreaksbr }}</p>
+    {% if user.is_authenticated and user.pk == question.author_id %}
+      <button type="button" class="accept-button" data-accept data-endpoint="{% url 'questions:accept_answer' %}" data-question="{{ question.pk }}" data-answer="{{ answer.pk }}" aria-pressed="{{ answer.accepted|yesno:'true,false' }}">{% if answer.accepted %}✓ Ответ принят{% else %}Отметить решением{% endif %}</button>
+    {% elif answer.accepted %}<span class="accept-button" aria-label="Правильный ответ">✓ Ответ принят</span>{% endif %}
   </div>
 </article>

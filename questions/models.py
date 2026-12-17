@@ -36,6 +36,12 @@ class QuestionQuerySet(models.QuerySet):
         return self.select_related('author__profile').prefetch_related('tags').annotate(
             answer_count=Coalesce(Subquery(counts[:1]), Value(0)))
 
+    def with_vote(self, user):
+        if not user.is_authenticated:
+            return self.annotate(user_vote=Value(0))
+        votes = QuestionLike.objects.filter(question_id=OuterRef('pk'), user_id=user.pk).values('value')
+        return self.annotate(user_vote=Coalesce(Subquery(votes[:1]), Value(0)))
+
     def new(self):
         return self.for_display().order_by('-created_at', '-pk')
 
@@ -91,6 +97,20 @@ class Question(AuthoredModel):
 
 
 class AnswerQuerySet(models.QuerySet):
+    def with_vote(self, user):
+        if not user.is_authenticated:
+            return self.annotate(user_vote=Value(0))
+        votes = AnswerLike.objects.filter(answer_id=OuterRef('pk'), user_id=user.pk).values('value')
+        return self.annotate(user_vote=Coalesce(Subquery(votes[:1]), Value(0)))
+
+    def page_number(self, answer, per_page=10):
+        before = self.filter(question_id=answer.question_id).filter(
+            Q(rating__gt=answer.rating)
+            | Q(rating=answer.rating, created_at__lt=answer.created_at)
+            | Q(rating=answer.rating, created_at=answer.created_at, pk__lt=answer.pk)
+        ).count()
+        return before // per_page + 1
+
     def for_question(self, question):
         return self.filter(question=question).select_related('author__profile').order_by(
             '-rating', 'created_at', 'pk')
@@ -109,6 +129,10 @@ class Answer(AuthoredModel):
         indexes = [models.Index(fields=['question', '-rating', 'created_at'], name='answer_question_order_idx')]
         constraints = [models.UniqueConstraint(fields=['question'], condition=Q(accepted=True),
                                                 name='one_accepted_answer_per_question')]
+
+    def get_absolute_url(self):
+        page = Answer.objects.page_number(self)
+        return f'{self.question.get_absolute_url()}?page={page}#answer-{self.pk}'
 
     def __str__(self):
         return f'Ответ №{self.pk} на вопрос №{self.question_id}'

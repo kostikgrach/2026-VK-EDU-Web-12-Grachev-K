@@ -1,14 +1,17 @@
-from django.shortcuts import get_object_or_404, render
-from django.views.decorators.http import require_GET
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.views import redirect_to_login
+from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_GET, require_http_methods
 
 from core.utils import paginate
+from .forms import AnswerForm, QuestionForm
 from .models import Answer, Question, Tag
 
 
 def _listing(request, template, queryset, **context):
     query = request.GET.get('q', '').strip()[:150]
     return render(request, template, {
-        'page_obj': paginate(queryset.search(query), request),
+        'page_obj': paginate(queryset.search(query).with_vote(request.user), request),
         'search_query': query, 'pagination_query': query, **context,
     })
 
@@ -29,14 +32,24 @@ def tag(request, tag):
     return _listing(request, 'questions/tag.html', Question.objects.by_tag(selected_tag), selected_tag=selected_tag)
 
 
-@require_GET
+@require_http_methods(['GET', 'POST'])
 def question(request, question_id):
-    item = get_object_or_404(Question.objects.for_display(), pk=question_id)
+    item = get_object_or_404(Question.objects.for_display().with_vote(request.user), pk=question_id)
+    if request.method == 'POST' and not request.user.is_authenticated:
+        return redirect_to_login(request.get_full_path())
+    form = AnswerForm(request.POST if request.method == 'POST' else None, user=request.user, question=item)
+    if request.method == 'POST' and form.is_valid():
+        return redirect(form.save())
     return render(request, 'questions/question.html', {
-        'question': item, 'page_obj': paginate(Answer.objects.for_question(item), request),
+        'question': item, 'page_obj': paginate(Answer.objects.for_question(item).with_vote(request.user), request),
+        'form': form,
     })
 
 
-@require_GET
+@login_required
+@require_http_methods(['GET', 'POST'])
 def ask(request):
-    return render(request, 'questions/ask.html')
+    form = QuestionForm(request.POST if request.method == 'POST' else None, user=request.user)
+    if request.method == 'POST' and form.is_valid():
+        return redirect(form.save())
+    return render(request, 'questions/ask.html', {'form': form})

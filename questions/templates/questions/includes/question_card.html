@@ -1,6 +1,6 @@
 {% load static %}
 <article class="question-card" data-id="{{ question.id }}">
-  {% include 'questions/includes/vote.html' with votes=question.rating %}
+  {% include 'questions/includes/vote.html' with item=question endpoint='questions:vote_question' %}
   <div class="question-body">
     <div class="author">
       <img src="{{ question.avatar_url }}" alt="Аватар: {{ question.author_name }}" width="28" height="28">

@@ -24,13 +24,39 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    ports:
-      - "${WEB_PORT:-8001}:8000"
+    expose:
+      - "8000"
     volumes:
       - .:/app
+      - forum_static:/app/static
       - forum_media:/app/media
-    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    command: sh -c "python manage.py migrate && python manage.py collectstatic --noinput && python manage.py runserver 0.0.0.0:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; s=socket.create_connection(('127.0.0.1',8000), timeout=2); s.close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  nginx:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8001}:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - forum_static:/srv/static:ro
+      - forum_media:/srv/media:ro
+    depends_on:
+      web:
+        condition: service_healthy
+  nginx-local:
+    image: nginx:stable-alpine
+    profiles: [local]
+    network_mode: host
+    volumes:
+      - ./nginx/local.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./static:/srv/static:ro
+      - ./media:/srv/media:ro
 
 volumes:
   forum_postgres:
   forum_media:
+  forum_static:
