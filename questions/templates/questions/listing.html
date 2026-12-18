@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block scripts %}{% endblock %}
+{% block content %}
+<div class="intro"><div class="eyebrow">СООБЩЕСТВО ПРАКТИКОВ ИИ</div><h1>Хороший вопрос.<br><span>Новые возможности.</span></h1><p>Разбираемся в нейросетях, делимся находками<br class="desktop-break"> и ищем решения вместе.</p><span class="intro-art" aria-hidden="true">✳</span></div>
+<div class="list-heading">
+  <div><h2>{% block list_title %}Обсуждения{% endblock %}</h2><span class="muted small">Найдено вопросов: {{ page_obj.paginator.count }}</span></div>
+  <nav class="sort-tabs" aria-label="Сортировка вопросов">
+    <a class="{% if active_tab == 'new' %}active{% endif %}" href="{% url 'questions:index' %}{% if search_query %}?q={{ search_query|urlencode }}{% endif %}" {% if active_tab == 'new' %}aria-current="page"{% endif %}>Новые</a>
+    <a class="{% if active_tab == 'hot' %}active{% endif %}" href="{% url 'questions:hot' %}{% if search_query %}?q={{ search_query|urlencode }}{% endif %}" {% if active_tab == 'hot' %}aria-current="page"{% endif %}>Популярные</a>
+  </nav>
+</div>
+{% if search_query %}<p class="muted">Поиск: {{ search_query }}</p>{% endif %}
+{% include 'questions/includes/question_list.html' %}
+{% include 'includes/pagination.html' %}
+{% endblock %}

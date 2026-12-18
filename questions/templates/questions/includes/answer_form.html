@@ -1,0 +1,42 @@
+<section class="form-panel answer-form">
+          <h2>Ваш ответ</h2>
+          <p class="muted">
+            Поделитесь решением и объясните, почему оно работает.
+          </p>
+          <p class="form-text">Версия для чтения: отправка формы пока недоступна.</p>
+<form data-kind="answer" method="post" novalidate>{% csrf_token %}
+            <div
+              class="alert alert-danger form-error"
+              role="alert"
+              hidden
+            ></div>
+            <div
+              class="alert alert-success form-success"
+              role="status"
+              hidden
+            ></div>
+            <div class="field">
+              <label for="answer" class="form-label">Текст ответа</label
+              ><textarea
+                id="answer"
+                name="answer"
+                class="form-control"
+                required
+                rows="7"
+                maxlength="5000"
+                aria-describedby="answer-hint answer-error"
+              ></textarea>
+              <div class="form-text" id="answer-hint">
+                От 20 до 5 000 символов. Приведите примеры или ссылки на
+                источники.
+              </div>
+              <div class="invalid-feedback" id="answer-error"></div>
+            </div>
+            <button class="btn btn-primary" type="button" disabled>
+              Отправить ответ
+            </button>
+            <p class="form-text mt-3">
+              Демонстрация формы ответа. В рабочем сервисе потребуется вход.
+            </p>
+          </form>
+        </section>

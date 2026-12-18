@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Задать вопрос · НейроФорум{% endblock %}
+{% block content %}
+
+        <a class="back-link" href="{% url 'questions:index' %}">Все обсуждения</a>
+        <div class="page-heading">
+          <div class="eyebrow">НЕЙРОФОРУМ / ЗАДАТЬ ВОПРОС</div>
+          <h1>Задать вопрос</h1>
+          <p>Опишите задачу. Сообщество поможет найти решение.</p>
+        </div>
+        <section class="form-panel">
+          <p class="form-text">Версия для чтения: отправка формы пока недоступна.</p>
+<form data-kind="ask" method="post" novalidate>{% csrf_token %}
+            <div
+              class="alert alert-danger form-error"
+              role="alert"
+              hidden
+            ></div>
+            <div
+              class="alert alert-success form-success"
+              role="status"
+              hidden
+            ></div>
+            <div class="field">
+              <label for="title" class="form-label">Заголовок</label
+              ><input
+                id="title"
+                name="title"
+                class="form-control"
+                required
+                type="text"
+                maxlength="150"
+                value=""
+                aria-describedby="title-hint title-error"
+              />
+              <div class="form-text" id="title-hint">
+                Коротко и по делу: от 10 до 150 символов.
+              </div>
+              <div class="invalid-feedback" id="title-error"></div>
+            </div>
+            <div class="field">
+              <label for="body" class="form-label">Подробности</label
+              ><textarea
+                id="body"
+                name="body"
+                class="form-control"
+                required
+                rows="7"
+                maxlength="5000"
+                aria-describedby="body-hint body-error"
+              ></textarea>
+              <div class="form-text" id="body-hint">
+                Что вы пробовали? Какой результат ожидаете? От 20 до 5 000
+                символов.
+              </div>
+              <div class="invalid-feedback" id="body-error"></div>
+            </div>
+            <div class="field">
+              <label for="tags" class="form-label">Теги</label
+              ><input
+                id="tags"
+                name="tags"
+                class="form-control"
+                required
+                type="text"
+                maxlength="80"
+                value=""
+                aria-describedby="tags-hint tags-error"
+              />
+              <div class="form-text" id="tags-hint">
+                До 3 тегов через запятую. Например: rag, llm, python.
+              </div>
+              <div class="invalid-feedback" id="tags-error"></div>
+            </div>
+            <button class="btn btn-primary" type="button" disabled>
+              Опубликовать вопрос
+            </button>
+            <p class="form-text mt-3">
+              Пишите уважительно и не публикуйте личные данные.
+            </p>
+          </form>
+        </section>
+      
+{% endblock %}
