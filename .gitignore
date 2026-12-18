@@ -22,3 +22,6 @@ venv/
 .env.*
 !.env.example
 /work/
+
+/uploads/*
+!/uploads/sample.css

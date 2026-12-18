@@ -1,6 +1,6 @@
-# НейроФорум · ДЗ5
+# НейроФорум · ДЗ6
 
-Форум об искусственном интеллекте на Django и PostgreSQL по [заданию ДЗ5](https://github.com/Highoc/web-tasks/blob/master/homeworks/markdown/task-5.md). Добавлены кеширование в Redis, задачи Celery/RedBeat, WebSocket-обновления Centrifugo, письма и полнотекстовый поиск PostgreSQL. Сохранены вход, регистрация, выход, профиль с аватаром, создание вопросов и ответов, AJAX-голосование и выбор правильного ответа. Данные хранятся в БД; бизнес-операции и валидация находятся в формах и моделях.
+Форум об искусственном интеллекте на Django и PostgreSQL по [заданию ДЗ6](https://github.com/Highoc/web-tasks/blob/master/homeworks/markdown/task-6.md). Django запускается через Gunicorn с двумя worker-процессами. Добавлены отдельное WSGI-приложение, gzip, кеширование HTTP в nginx и нагрузочные замеры. Сохранены кеширование в Redis, задачи Celery/RedBeat, WebSocket-обновления Centrifugo, письма и полнотекстовый поиск PostgreSQL. Сохранены вход, регистрация, выход, профиль с аватаром, создание вопросов и ответов, AJAX-голосование и выбор правильного ответа. Данные хранятся в БД; бизнес-операции и валидация находятся в формах и моделях.
 
 ## Локальный Django с nginx и PostgreSQL в Docker (Linux)
 
@@ -8,19 +8,19 @@
 
 Установите зависимости из `requirements.txt`. В `.env.local` используйте Redis `127.0.0.1:56379`, SMTP `127.0.0.1:11025`, Centrifugo API `http://127.0.0.1:58000/api/publish`. В `.env.docker` те же сервисы доступны как `redis:6379`, `maildev:1025`, `centrifugo:8000`. Ключи `CENTRIFUGO_TOKEN_SECRET` (минимум 32 случайных байта) и `CENTRIFUGO_API_KEY` должны совпадать в обоих файлах. Их можно сгенерировать командой `.venv/bin/python -c "import secrets; print(secrets.token_urlsafe(48))"` отдельно для каждого ключа.
 
-Остановите ранее запущенный `runserver` на порту 8001 через Ctrl+C. Из корня проекта:
+Если порт 8003 занят предыдущим запуском Gunicorn, остановите его в соответствующем терминале. Из корня проекта:
 
 ```bash
 docker compose --env-file .env.docker stop nginx web
-docker compose --env-file .env.docker up -d --build --wait db redis centrifugo maildev celery celerybeat
+docker compose --env-file .env.docker up -d --build --wait db redis centrifugo maildev celery celerybeat wsgi
 .venv/bin/python manage.py migrate
 .venv/bin/python manage.py collectstatic --noinput
 mkdir -p media
 docker compose --env-file .env.docker --profile local up -d nginx-local
-.venv/bin/python manage.py runserver 127.0.0.1:8002
+.venv/bin/gunicorn -c gunicorn.conf.py
 ```
 
-Открывайте **http://127.0.0.1:8001/**. Nginx проксирует HTML и формы в локальный Django на 8002, а `/static/` и `/media/` отдаёт самостоятельно. Без запущенного Django динамические страницы вернут 502, но файлы доступны. После изменения CSS/JS повторите `collectstatic`. После изменения `nginx/local.conf` перезапустите `nginx-local`.
+Открывайте **http://127.0.0.1:8001/**. Nginx проксирует HTML и формы в локальный Django на 8003, а `/static/` и `/media/` отдаёт самостоятельно. Без запущенного Django динамические страницы вернут 502, но файлы доступны. После изменения CSS/JS повторите `collectstatic`. После изменения `nginx/local.conf` перезапустите `nginx-local`.
 
 `nginx-local` использует сеть хоста для доступа к loopback локального Django; этот вариант рассчитан на Linux. Порт 8001 задаётся директивой `listen` в `nginx/local.conf`. `STATIC_ROOT` — корневая `static/`, `MEDIA_ROOT` — корневая `media/`, они подключены к nginx только для чтения.
 
@@ -44,7 +44,7 @@ docker compose --env-file .env.docker --profile local stop nginx-local
 docker compose --env-file .env.docker up -d --build --wait
 ```
 
-Сайт: **http://127.0.0.1:8001/**. Сервис `web` ожидает готовности PostgreSQL, применяет миграции, выполняет `collectstatic` и запускает учебный сервер Django. Сервис `nginx` ожидает `web`, публикует порт `WEB_PORT` (по умолчанию 8001) и самостоятельно отдаёт `/static/` и `/media/`. Доступ к Django осуществляется через nginx; порт `web` не публикуется на хосте. PostgreSQL публикуется только на loopback на `DB_PUBLISHED_PORT` (по умолчанию 55433).
+Сайт: **http://127.0.0.1:8001/**. Сервис `web` ожидает готовности PostgreSQL, применяет миграции, выполняет `collectstatic` и запускает Gunicorn с двумя worker-процессами. Сервис `nginx` ожидает `web`, публикует порт `WEB_PORT` (по умолчанию 8001) и самостоятельно отдаёт `/static/` и `/media/`. Доступ к Django осуществляется через nginx; порт `web` не публикуется на хосте. PostgreSQL публикуется только на loopback на `DB_PUBLISHED_PORT` (по умолчанию 55433).
 
 Тома: `forum_postgres` — БД, `forum_media` — загруженные в контейнере аватары, `forum_static` — результат `collectstatic`, `forum_redis` — очередь и кеш Redis. Nginx подключает файлы только для чтения. У локального и контейнерного варианта разные хранилища медиа: корневая `media/` и том `forum_media`; при смене варианта файлы не переносятся автоматически. Используется стандартная сеть Compose.
 
@@ -161,7 +161,7 @@ python manage.py test
 
 `static/` предназначена для `collectstatic`, `media/` — для загрузок. Обе папки исключены из Git. Статическая версия ДЗ1 остаётся в `public/`.
 
-Для сдачи ДЗ5 используйте ветку `hw5-extra`.
+Изменения ДЗ6 находятся в ветке `hw6-server-settings`.
 
 
 ## ДЗ5: кеш, задачи, realtime, почта и поиск
@@ -191,3 +191,77 @@ docker compose --env-file .env.docker logs --tail=30 celery celerybeat centrifug
 Тесты используют отдельную PostgreSQL-базу, локальный кеш в памяти и почтовый outbox; рабочая БД не очищается. Проверяются окна рейтингов, кеш без дополнительных SQL-запросов, индекс и поиск по заголовку/тексту/словоформам, пересчёт при UPDATE, JWT, задачи, фиксация и откат транзакции, адресат письма и права при загрузке карточки.
 
 Для проверки доставки откройте один вопрос в двух браузерах или сессиях, добавьте ответ из первой и наблюдайте вторую. Повторите для пустого вопроса, первой страницы и `?page=2` с числом ответов больше десяти. Проверьте письмо в Maildev и выпадающие подсказки при вводе части слова в шапке. Для проверки периодических задач дождитесь пяти минут либо временно уменьшите `SIDEBAR_REFRESH_SECONDS` и пересоздайте `celerybeat`.
+
+
+## ДЗ6: Gunicorn, nginx и измерения
+
+`gunicorn.conf.py` запускает `application.wsgi:application` с **двумя sync-worker**, локально на `127.0.0.1:8003`. Docker передаёт `--bind 0.0.0.0:8000`. Текущие процессы Django runserver на старом 8002 не используются nginx. Необязательный управляющий Unix-сокет Gunicorn отключён, HTTP работает независимо от него. Переменные `GUNICORN_BIND` и `GUNICORN_ACCESS_LOG` читаются из окружения процесса (например `GUNICORN_BIND=127.0.0.1:8003 .venv/bin/gunicorn -c gunicorn.conf.py`).
+
+### Независимое WSGI-приложение
+
+Код `wsgi/app.py` не импортирует Django и не обращается к БД. В Compose сервис `wsgi` запускает его на **http://127.0.0.1:8081/** через отдельный конфиг `wsgi/gunicorn.conf.py`, также с двумя worker. На странице отображаются все GET/POST-пары, включая повторяющиеся ключи, пустые значения и кириллицу. Поддерживаются URL-encoded и multipart-формы; HTML экранируется. Через форму можно отправить POST. Тело ограничено 64 КиБ; неподдерживаемые методы/типы возвращают соответствующие ошибки.
+
+```bash
+# Если wsgi ещё не запущен:
+docker compose --env-file .env.docker up -d --build --wait wsgi
+curl 'http://127.0.0.1:8081/?tag=ai&tag=llm&empty='
+curl --data-urlencode 'message=Привет, ИИ!' 'http://127.0.0.1:8081/?source=test'
+curl -F 'topic=AI' http://127.0.0.1:8081/
+```
+
+Можно запустить WSGI и локально: сначала остановите контейнер `wsgi`, затем в отдельном терминале выполните `.venv/bin/gunicorn -c wsgi/gunicorn.conf.py`. Не запускайте оба варианта одновременно на 8081.
+
+### Конфигурации nginx
+
+`nginx/default.conf` и `nginx/local.conf` содержат по **41 строке**. У обеих конфигураций есть upstream для Django и отдельного WSGI. Первая предназначена для контейнерных адресов, вторая — для локального Django на 8003 и WSGI на 8081. В Compose nginx-local использует сеть хоста Linux.
+
+| URL | Обработка |
+|---|---|
+| `/uploads/...` | Файлы из корневой `uploads/`; `^~` даёт приоритет перед регулярным выражением расширений |
+| `/media/...` | Существующие аватары из `media/` или Docker-тома `forum_media` |
+| `/static/...` | Результат `collectstatic` |
+| `/sample.html` и другие пути с расширением | Файлы из `STATIC_ROOT` через `root` и `try_files` |
+| `/connection/websocket` | WebSocket в Centrifugo |
+| `/benchmark/dynamic/` | Динамический WSGI через upstream без кеша nginx |
+| `/benchmark/cached/` | Тот же WSGI с `proxy_cache` на 60 секунд |
+| Остальные URL | Django через Gunicorn |
+
+Статика получает `Expires` и `Cache-Control: max-age=3600`; gzip применяется к достаточно большим текстовым ответам. `core/static/sample.html` после `collectstatic` доступен как **http://127.0.0.1:8001/sample.html**. `uploads/sample.css` проверяет приоритет загрузок перед общим правилом расширений. Рабочие пользовательские загрузки `uploads/` исключены из Git, контрольный файл оставлен.
+
+В ТЗ URL `localhost/sample.html` подразумевает порт 80. На текущей машине его занимает Apache, поэтому проверка выполнена на 8001. Apache не изменялся. Когда порт 80 свободен, полный Compose можно запустить с `WEB_PORT=80 docker compose --env-file .env.docker up -d --build --wait` (предварительно остановив nginx-local). Для этого адреса также добавьте `http://localhost` и `http://127.0.0.1` в `CENTRIFUGO_ALLOWED_ORIGINS`, задайте соответствующий `SITE_URL`. В локальной конфигурации порт меняется директивой `listen`.
+
+Proxy cache включён только для демонстрационного `/benchmark/cached/`, у которого нет сессий и личных данных. Страницы входа, профиля и остальные страницы форума HTTP-кешем nginx не кешируются.
+
+### Проверка HTTP-настроек
+
+```bash
+docker compose --env-file .env.docker exec nginx-local nginx -t
+curl -I http://127.0.0.1:8001/sample.html
+curl -I -H 'Accept-Encoding: gzip' http://127.0.0.1:8001/sample.html
+curl http://127.0.0.1:8001/uploads/sample.css
+curl -I 'http://127.0.0.1:8001/benchmark/cached/?check=1'
+curl -I 'http://127.0.0.1:8001/benchmark/cached/?check=1'
+```
+
+На свежем ключе первый запрос показывает `X-Cache: MISS`, второй — `HIT`. Заголовок `X-Generated-At` у них совпадает. На `/benchmark/dynamic/` он меняется при каждом запросе. При запросе gzip ожидается `Content-Encoding: gzip`. Размер распакованного sample.html — 8192 байта. Отсутствующий статический файл возвращает 404.
+
+### Пять нагрузочных измерений
+
+Для Ubuntu нужна утилита `ab` из пакета `apache2-utils`. Запуск:
+
+```bash
+.venv/bin/python benchmarks/run.py -n 5000 -c 20 --repeats 3
+```
+
+Скрипт проверяет размеры всех документов (8192 байта), прогревает proxy cache, затем выполняет пять сценариев по три раза с чередованием порядка: статика nginx, статика Gunicorn, динамика Gunicorn, динамика через nginx без кеша, динамика через nginx с кешем. Gzip и keepalive у клиента отключены для одинаковых условий. Ошибочные ответы прерывают измерение. Новые запуски перезаписывают отчёт в `benchmarks/results/`; отдельную папку можно указать через `--output`.
+
+Реальные результаты, полные выводы ApacheBench и ответы о сравнении скорости сохранены в **[benchmarks/results/README.md](benchmarks/results/README.md)**. Метаданные и заголовки находятся в `summary.json`. Стенд замеров: nginx в Docker с host network, оба Gunicorn локально. Если использовать контейнерный wsgi, новый результат может отличаться.
+
+Проверки кода:
+
+```bash
+.venv/bin/gunicorn --check-config -c gunicorn.conf.py
+.venv/bin/gunicorn --check-config -c wsgi/gunicorn.conf.py
+.venv/bin/python -m unittest wsgi.test_app -v
+.venv/bin/python manage.py test
+```

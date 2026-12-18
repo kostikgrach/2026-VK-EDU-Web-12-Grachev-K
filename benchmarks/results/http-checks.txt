@@ -1,0 +1,8 @@
+/: 200, 35269 bytes
+/sample.html: 200, 8192 bytes
+/uploads/sample.css: 200, 88 bytes
+/static/core/css/style.css: 200, 15540 bytes
+/does-not-exist.css: 404 (expected)
+proxy_cache: MISS, X-Generated-At=1797521783784781014
+proxy_cache: HIT, X-Generated-At=1797521783784781014
+gzip: 249 compressed bytes -> 8192 bytes
