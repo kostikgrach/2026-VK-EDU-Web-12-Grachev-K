@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="НейроФорум — вопросы и ответы об искусственном интеллекте, нейросетях и практике машинного обучения."
+    />
+    <title>С возвращением · НейроФорум</title>
+    <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="static/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="static/css/style.css" />
+    </head>
+  <body data-page="login">
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html"
+          ><img
+            src="static/img/favicon.svg"
+            width="36"
+            height="36"
+            alt=""
+          />Нейро<span>Форум</span></a
+        >
+        <form class="search" action="index.html" role="search">
+          <label class="visually-hidden" for="search">Поиск вопросов</label
+          ><input
+            id="search"
+            name="q"
+            type="search"
+            placeholder="Найти вопрос об ИИ…"
+            maxlength="150"
+          /><button aria-label="Искать" type="submit">⌕</button>
+        </form>
+        <a class="btn btn-primary ask-button" href="ask.html">Задать вопрос</a>
+        <div class="auth-links">
+          <a href="login.html">Войти</a><a href="signup.html">Регистрация</a>
+        </div>
+      </div>
+    </header>
+    <div class="container site-layout">
+      <main id="main">
+        <a class="back-link" href="index.html">Все обсуждения</a>
+        <div class="page-heading">
+          <div class="eyebrow">НЕЙРОФОРУМ / С ВОЗВРАЩЕНИЕМ</div>
+          <h1>С возвращением</h1>
+          <p>Войдите, чтобы участвовать в обсуждениях.</p>
+        </div>
+        <section class="form-panel">
+          <form data-kind="login" novalidate>
+            <div
+              class="alert alert-danger form-error"
+              role="alert"
+              hidden
+            ></div>
+            <div
+              class="alert alert-success form-success"
+              role="status"
+              hidden
+            ></div>
+            <div class="field">
+              <label for="email" class="form-label">Электронная почта</label
+              ><input
+                id="email"
+                name="email"
+                class="form-control"
+                required
+                type="email"
+                maxlength="254"
+                value=""
+                aria-describedby="email-hint email-error"
+              />
+              <div class="form-text" id="email-hint">
+                Например, name@example.com
+              </div>
+              <div class="invalid-feedback" id="email-error"></div>
+            </div>
+            <div class="field">
+              <label for="password" class="form-label">Пароль</label
+              ><input
+                id="password"
+                name="password"
+                class="form-control"
+                required
+                type="password"
+                maxlength="128"
+                value=""
+                aria-describedby="password-hint password-error"
+                autocomplete="new-password"
+              />
+              <div class="form-text" id="password-hint">
+                Введите пароль от своего аккаунта.
+              </div>
+              <div class="invalid-feedback" id="password-error"></div>
+            </div>
+            <button class="btn btn-primary" type="submit">Войти</button>
+            <p class="form-bottom">
+              Первый раз здесь? <a href="signup.html">Зарегистрироваться</a>
+            </p>
+          </form>
+        </section>
+      </main>
+      <aside class="sidebar" aria-label="Сообщество">
+        <section class="side-panel">
+          <div class="eyebrow">НАВИГАЦИЯ ПО ТЕМАМ</div>
+          <h2>Популярные теги</h2>
+          <div class="tags">
+            <a href="index.html?tag=llm" class="tag">llm</a
+            ><a href="index.html?tag=rag" class="tag">rag</a
+            ><a href="index.html?tag=python" class="tag">python</a
+            ><a href="index.html?tag=промпты" class="tag">промпты</a
+            ><a href="index.html?tag=нейросети" class="tag">нейросети</a
+            ><a href="index.html?tag=агенты" class="tag">агенты</a
+            ><a href="index.html?tag=эмбеддинги" class="tag">эмбеддинги</a
+            ><a href="index.html?tag=fine-tuning" class="tag">fine-tuning</a
+            ><a href="index.html?tag=nlp" class="tag">nlp</a
+            ><a href="index.html?tag=датасеты" class="tag">датасеты</a
+            ><a href="index.html?tag=локальные-модели" class="tag"
+              >локальные-модели</a
+            ><a href="index.html?tag=ml" class="tag">ml</a>
+          </div>
+          <p class="muted small mt-3 mb-0">
+            Найдите обсуждения по своему интересу.
+          </p>
+        </section>
+        <section class="side-panel">
+          <div class="side-heading">
+            <h2>Лучшие участники</h2>
+            <span class="small muted">за неделю</span>
+          </div>
+          <div class="member">
+            <img src="static/img/avatar-0.svg" width="38" height="38" alt="" />
+            <div>
+              <span>Алексей Морозов</span><small>1 280 репутации</small>
+            </div>
+            <span class="rank">01</span>
+          </div>
+          <div class="member">
+            <img src="static/img/avatar-1.svg" width="38" height="38" alt="" />
+            <div><span>Мария Белова</span><small>960 репутации</small></div>
+            <span class="rank">02</span>
+          </div>
+          <div class="member">
+            <img src="static/img/avatar-2.svg" width="38" height="38" alt="" />
+            <div><span>Денис Волков</span><small>845 репутации</small></div>
+            <span class="rank">03</span>
+          </div>
+          <div class="member">
+            <img src="static/img/avatar-3.svg" width="38" height="38" alt="" />
+            <div><span>Анна Ким</span><small>720 репутации</small></div>
+            <span class="rank">04</span>
+          </div>
+        </section>
+        <section class="community-note">
+          <span class="spark">✳</span>
+          <h2>Умнее — вместе.</h2>
+          <p>
+            Делитесь опытом, задавайте вопросы и помогайте другим разобраться в
+            ИИ.
+          </p>
+          <a href="ask.html">Начать обсуждение</a>
+        </section>
+      </aside>
+    </div>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="brand footer-brand" href="index.html"
+          >НейроФорум<span class="footer-dot">✳</span></a
+        ><span>Место для человеческих вопросов об ИИ.</span
+        ><span>Учебный проект · 2026</span>
+      </div>
+    </footer>
+  </body>
+</html>
