@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ question.title }} · НейроФорум{% endblock %}
+{% block scripts %}{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'questions:index' %}">Все обсуждения</a>
+<div class="detail-label eyebrow">ВОПРОС СООБЩЕСТВУ</div>
+<div id="detail-question">{% include 'questions/includes/question_card.html' with detail=True %}</div>
+<section id="answers">
+  <div class="list-heading"><h2>Ответы · {{ page_obj.paginator.count }}</h2><span class="muted small">Опыт сообщества</span></div>
+  <div id="answer-list">
+    {% for answer in page_obj %}{% include 'questions/includes/answer_card.html' %}
+    {% empty %}<p class="empty-state">Ответов пока нет. Поделитесь своим решением.</p>{% endfor %}
+  </div>
+  {% include 'includes/pagination.html' %}
+</section>
+{% include 'questions/includes/answer_form.html' %}
+{% endblock %}

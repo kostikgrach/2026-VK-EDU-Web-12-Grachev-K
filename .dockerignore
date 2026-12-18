@@ -1,0 +1,14 @@
+.git
+.venv
+venv
+.env
+__pycache__
+*.py[cod]
+*.sqlite3
+*.log
+static
+media
+node_modules
+.env.*
+!.env.example
+work

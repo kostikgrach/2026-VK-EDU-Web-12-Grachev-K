@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Задать вопрос · НейроФорум{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'questions:index' %}">Все обсуждения</a>
+<div class="page-heading"><div class="eyebrow">НЕЙРОФОРУМ / ВОПРОС</div><h1>Задать вопрос</h1><p>Опишите задачу. Сообщество поможет найти решение.</p></div>
+<section class="form-panel">
+  <form method="post" action="{% url 'questions:ask' %}" novalidate>
+    {% csrf_token %}{% include 'includes/form_fields.html' %}
+    <button class="btn btn-primary" type="submit">Опубликовать вопрос</button>
+  </form>
+</section>
+{% endblock %}

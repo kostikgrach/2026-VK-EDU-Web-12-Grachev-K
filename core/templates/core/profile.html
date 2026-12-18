@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Настройки профиля · НейроФорум{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">НЕЙРОФОРУМ / ПРОФИЛЬ</div><h1>Настройки профиля</h1></div>
+<section class="form-panel">
+  <div class="profile-preview">
+    <img src="{{ form.profile.avatar_url }}" width="80" height="80" alt="Ваш текущий аватар">
+    <strong>{{ user.username }}</strong>
+  </div>
+  <form method="post" action="{% url 'core:profile' %}" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}{% include 'includes/form_fields.html' %}
+    <button class="btn btn-primary" type="submit">Сохранить изменения</button>
+  </form>
+</section>
+{% endblock %}
