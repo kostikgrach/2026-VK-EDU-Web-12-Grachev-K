@@ -1,0 +1,18 @@
+{% load static %}
+<article class="question-card" data-id="{{ question.id }}">
+  {% include 'questions/includes/vote.html' with item=question endpoint='questions:vote_question' %}
+  <div class="question-body">
+    <div class="author">
+      <img src="{{ question.avatar_url }}" alt="Аватар: {{ question.author_name }}" width="28" height="28">
+      <span>{{ question.author_name }}</span><time>{{ question.created_at|timesince }} назад</time>
+    </div>
+    {% if detail %}<h1>{{ question.title }}</h1>{% else %}<h2><a href="{{ question.get_absolute_url }}">{{ question.title }}</a></h2>{% endif %}
+    <p>{{ question.text }}</p>
+    <div class="card-bottom">
+      <div class="tags">
+        {% for tag in question.tags.all %}<a class="tag" href="{{ tag.get_absolute_url }}">{{ tag }}</a>{% endfor %}
+      </div>
+      <a class="answer-link" href="{{ question.get_absolute_url }}#answers">Ответов: <span{% if detail %} data-question-answer-total{% endif %}>{{ question.answer_count }}</span></a>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,5 @@
+<div class="vote" data-vote-widget data-id="{{ item.pk }}" data-endpoint="{% url endpoint %}" role="group" aria-label="Оценка публикации">
+  <button type="button" data-direction="1" aria-label="Нравится" aria-pressed="{% if item.user_vote == 1 %}true{% else %}false{% endif %}" {% if not user.is_authenticated %}disabled title="Войдите, чтобы оценить публикацию"{% endif %}>+</button>
+  <span class="vote-count" aria-live="polite">{{ item.rating }}</span>
+  <button type="button" data-direction="-1" aria-label="Не нравится" aria-pressed="{% if item.user_vote == -1 %}true{% else %}false{% endif %}" {% if not user.is_authenticated %}disabled title="Войдите, чтобы оценить публикацию"{% endif %}>−</button>
+</div>

@@ -1,0 +1,32 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="НейроФорум — вопросы и ответы об искусственном интеллекте, нейросетях и практике машинного обучения."
+    />
+    <title>{% block title %}НейроФорум{% endblock %}</title>
+    <link rel="icon" href="{% static 'core/img/favicon.svg' %}" type="image/svg+xml" />
+    <link rel="stylesheet" href="{% static 'core/css/bootstrap.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}" />
+    {% block scripts %}{% endblock %}
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <script src="{% static 'core/js/forum.js' %}" defer></script>
+    <script src="{% static 'core/js/search.js' %}" defer></script>
+  </head>
+  <body data-login-url="{% url 'core:login' %}">
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    {% include 'includes/header.html' %}
+    <div class="container site-layout">
+      <main id="main">
+        {% for message in messages %}<div class="alert alert-success" role="status">{{ message }}</div>{% endfor %}
+        <div id="ajax-error" class="alert alert-danger" role="alert" hidden></div>
+        {% block content %}{% endblock %}</main>
+      {% include 'includes/sidebar.html' %}
+    </div>
+    {% include 'includes/footer.html' %}
+  </body>
+</html>

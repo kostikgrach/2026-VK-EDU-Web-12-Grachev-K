@@ -1,0 +1,7 @@
+<div id="question-list">
+  {% for question in page_obj %}
+    {% include 'questions/includes/question_card.html' %}
+  {% empty %}
+    <p class="empty-state">Вопросов пока нет. Попробуйте другой запрос или <a href="{% url 'questions:ask' %}">задайте свой вопрос</a>.</p>
+  {% endfor %}
+</div>

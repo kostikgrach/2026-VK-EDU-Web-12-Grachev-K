@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Вход · НейроФорум{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">НЕЙРОФОРУМ / ВХОД</div><h1>С возвращением</h1><p>Войдите, чтобы участвовать в обсуждениях.</p></div>
+<section class="form-panel">
+  <form method="post" action="{% url 'core:login' %}" novalidate>
+    {% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+    {% include 'includes/form_fields.html' %}
+    <button class="btn btn-primary" type="submit">Войти</button>
+    <p class="form-bottom">Первый раз здесь? <a href="{% url 'core:signup' %}">Зарегистрироваться</a></p>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Регистрация · НейроФорум{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">НЕЙРОФОРУМ / РЕГИСТРАЦИЯ</div><h1>Присоединяйтесь</h1><p>Один вопрос может стать началом большого открытия.</p></div>
+<section class="form-panel">
+  <form method="post" action="{% url 'core:signup' %}" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}{% include 'includes/form_fields.html' %}
+    <button class="btn btn-primary" type="submit">Создать аккаунт</button>
+    <p class="form-bottom">Уже есть аккаунт? <a href="{% url 'core:login' %}">Войти</a></p>
+  </form>
+</section>
+{% endblock %}
