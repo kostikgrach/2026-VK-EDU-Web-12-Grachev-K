@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="НейроФорум — вопросы и ответы об искусственном интеллекте, нейросетях и практике машинного обучения."
+    />
+    <title>Как уменьшить галлюцинации в RAG-системе? · НейроФорум</title>
+    <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="static/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="static/css/style.css" />
+    </head>
+  <body data-page="question">
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html"
+          ><img
+            src="static/img/favicon.svg"
+            width="36"
+            height="36"
+            alt=""
+          />Нейро<span>Форум</span></a
+        >
+        <form class="search" action="index.html" role="search">
+          <label class="visually-hidden" for="search">Поиск вопросов</label
+          ><input
+            id="search"
+            name="q"
+            type="search"
+            placeholder="Найти вопрос об ИИ…"
+            maxlength="150"
+          /><button aria-label="Искать" type="submit">⌕</button>
+        </form>
+        <a class="btn btn-primary ask-button" href="ask.html">Задать вопрос</a>
+        <div class="auth-links">
+          <a href="login.html">Войти</a><a href="signup.html">Регистрация</a>
+        </div>
+      </div>
+    </header>
+    <div class="container site-layout">
+      <main id="main">
+        <a class="back-link" href="index.html">Все обсуждения</a>
+        <div class="detail-label eyebrow">ВОПРОС СООБЩЕСТВУ</div>
+        <div id="detail-question">
+          <article class="question-card" data-id="1">
+            <div
+              class="vote"
+              data-base="24"
+              data-vote="0"
+              role="group"
+              aria-label="Оценка публикации"
+            >
+              <button
+                type="button"
+                data-direction="1"
+                aria-label="Нравится"
+                aria-pressed="false"
+              >
+                +</button
+              ><span class="vote-count" aria-live="polite">24</span
+              ><button
+                type="button"
+                data-direction="-1"
+                aria-label="Не нравится"
+                aria-pressed="false"
+              >
+                −
+              </button>
+            </div>
+            <div class="question-body">
+              <div class="author">
+                <img
+                  src="static/img/avatar-0.svg"
+                  alt="Аватар: Алексей Морозов"
+                  width="28"
+                  height="28"
+                /><span>Алексей Морозов</span><time>12 минут назад</time>
+              </div>
+              <h1>
+                <a href="question.html?id=1"
+                  >Как уменьшить галлюцинации в RAG-системе?</a
+                >
+              </h1>
+              <p>
+                Собираю помощника по внутренней документации. Поиск находит
+                нужные фрагменты, но модель иногда добавляет факты от себя. Как
+                вы проверяете качество ответов?
+              </p>
+              <div class="card-bottom">
+                <div class="tags">
+                  <a href="index.html?tag=rag" class="tag">rag</a
+                  ><a href="index.html?tag=llm" class="tag">llm</a
+                  ><a href="index.html?tag=python" class="tag">python</a>
+                </div>
+                <a class="answer-link" href="question.html?id=1#answers"
+                  >3 ответа</a
+                >
+              </div>
+            </div>
+          </article>
+        </div>
+        <section id="answers">
+          <div class="list-heading">
+            <h2>Ответы · <span id="answer-count">3</span></h2>
+            <span class="muted small">Опыт сообщества</span>
+          </div>
+          <div id="answer-list">
+            <article class="question-card answer-card accepted" data-answer="0">
+              <div
+                class="vote"
+                data-base="16"
+                data-vote="0"
+                role="group"
+                aria-label="Оценка публикации"
+              >
+                <button
+                  type="button"
+                  data-direction="1"
+                  aria-label="Нравится"
+                  aria-pressed="false"
+                >
+                  +</button
+                ><span class="vote-count" aria-live="polite">16</span
+                ><button
+                  type="button"
+                  data-direction="-1"
+                  aria-label="Не нравится"
+                  aria-pressed="false"
+                >
+                  −
+                </button>
+              </div>
+              <div class="question-body">
+                <div class="author">
+                  <img
+                    src="static/img/avatar-1.svg"
+                    width="28"
+                    height="28"
+                    alt="Аватар: Мария Белова"
+                  /><span>Мария Белова</span><time>1 час назад</time>
+                </div>
+                <p>
+                  Начните с отдельной оценки поиска: составьте небольшой набор
+                  вопросов с размеченными релевантными фрагментами. Затем
+                  попросите модель отвечать только по контексту, указывать
+                  источники и явно сообщать, когда данных недостаточно. Это не
+                  гарантирует отсутствие ошибок, поэтому проверяйте ответы на
+                  тестовом наборе.
+                </p>
+                <button type="button" class="accept-button" aria-pressed="true">
+                  ✓ Ответ принят
+                </button>
+              </div>
+            </article>
+            <article class="question-card answer-card" data-answer="1">
+              <div
+                class="vote"
+                data-base="8"
+                data-vote="0"
+                role="group"
+                aria-label="Оценка публикации"
+              >
+                <button
+                  type="button"
+                  data-direction="1"
+                  aria-label="Нравится"
+                  aria-pressed="false"
+                >
+                  +</button
+                ><span class="vote-count" aria-live="polite">8</span
+                ><button
+                  type="button"
+                  data-direction="-1"
+                  aria-label="Не нравится"
+                  aria-pressed="false"
+                >
+                  −
+                </button>
+              </div>
+              <div class="question-body">
+                <div class="author">
+                  <img
+                    src="static/img/avatar-2.svg"
+                    width="28"
+                    height="28"
+                    alt="Аватар: Денис Волков"
+                  /><span>Денис Волков</span><time>2 час назад</time>
+                </div>
+                <p>
+                  Полезно сохранять найденные фрагменты вместе с ответом. Так
+                  проще увидеть, где возникла ошибка: на этапе поиска или
+                  генерации. Отдельно проверьте вопросы, ответа на которые в
+                  базе вообще нет.
+                </p>
+                <button
+                  type="button"
+                  class="accept-button"
+                  aria-pressed="false"
+                >
+                  Отметить решением
+                </button>
+              </div>
+            </article>
+            <article class="question-card answer-card" data-answer="2">
+              <div
+                class="vote"
+                data-base="5"
+                data-vote="0"
+                role="group"
+                aria-label="Оценка публикации"
+              >
+                <button
+                  type="button"
+                  data-direction="1"
+                  aria-label="Нравится"
+                  aria-pressed="false"
+                >
+                  +</button
+                ><span class="vote-count" aria-live="polite">5</span
+                ><button
+                  type="button"
+                  data-direction="-1"
+                  aria-label="Не нравится"
+                  aria-pressed="false"
+                >
+                  −
+                </button>
+              </div>
+              <div class="question-body">
+                <div class="author">
+                  <img
+                    src="static/img/avatar-3.svg"
+                    width="28"
+                    height="28"
+                    alt="Аватар: Анна Ким"
+                  /><span>Анна Ким</span><time>3 час назад</time>
+                </div>
+                <p>
+                  Проверьте разбиение документов: иногда контекст теряет смысл,
+                  если заголовок и содержание оказываются в разных фрагментах.
+                  Сравните несколько вариантов на одном наборе вопросов.
+                </p>
+                <button
+                  type="button"
+                  class="accept-button"
+                  aria-pressed="false"
+                >
+                  Отметить решением
+                </button>
+              </div>
+            </article>
+          </div>
+          <nav class="pages" aria-label="Страницы ответов">
+            <button
+              type="button"
+              class="page-number active"
+              data-page="1"
+              aria-current="page"
+            >
+              1</button
+            ><button type="button" class="page-number" data-page="2">2</button>
+          </nav>
+        </section>
+        <section class="form-panel answer-form">
+          <h2>Ваш ответ</h2>
+          <p class="muted">
+            Поделитесь решением и объясните, почему оно работает.
+          </p>
+          <form data-kind="answer" novalidate>
+            <div
+              class="alert alert-danger form-error"
+              role="alert"
+              hidden
+            ></div>
+            <div
+              class="alert alert-success form-success"
+              role="status"
+              hidden
+            ></div>
+            <div class="field">
+              <label for="answer" class="form-label">Текст ответа</label
+              ><textarea
+                id="answer"
+                name="answer"
+                class="form-control"
+                required
+                rows="7"
+                maxlength="5000"
+                aria-describedby="answer-hint answer-error"
+              ></textarea>
+              <div class="form-text" id="answer-hint">
+                От 20 до 5 000 символов. Приведите примеры или ссылки на
+                источники.
+              </div>
+              <div class="invalid-feedback" id="answer-error"></div>
+            </div>
+            <button class="btn btn-primary" type="submit">
+              Отправить ответ
+            </button>
+            <p class="form-text mt-3">
+              Демонстрация формы ответа. В рабочем сервисе потребуется вход.
+            </p>
+          </form>
+        </section>
+      </main>
+      <aside class="sidebar" aria-label="Сообщество">
+        <section class="side-panel">
+          <div class="eyebrow">НАВИГАЦИЯ ПО ТЕМАМ</div>
+          <h2>Популярные теги</h2>
+          <div class="tags">
+            <a href="index.html?tag=llm" class="tag">llm</a
+            ><a href="index.html?tag=rag" class="tag">rag</a
+            ><a href="index.html?tag=python" class="tag">python</a
+            ><a href="index.html?tag=промпты" class="tag">промпты</a
+            ><a href="index.html?tag=нейросети" class="tag">нейросети</a
+            ><a href="index.html?tag=агенты" class="tag">агенты</a
+            ><a href="index.html?tag=эмбеддинги" class="tag">эмбеддинги</a
+            ><a href="index.html?tag=fine-tuning" class="tag">fine-tuning</a
+            ><a href="index.html?tag=nlp" class="tag">nlp</a
+            ><a href="index.html?tag=датасеты" class="tag">датасеты</a
+            ><a href="index.html?tag=локальные-модели" class="tag"
+              >локальные-модели</a
+            ><a href="index.html?tag=ml" class="tag">ml</a>
+          </div>
+          <p class="muted small mt-3 mb-0">
+            Найдите обсуждения по своему интересу.
+          </p>
+        </section>
+        <section class="side-panel">
+          <div class="side-heading">
+            <h2>Лучшие участники</h2>
+            <span class="small muted">за неделю</span>
+          </div>
+          <div class="member">
+            <img src="static/img/avatar-0.svg" width="38" height="38" alt="" />
+            <div>
+              <span>Алексей Морозов</span><small>1 280 репутации</small>
+            </div>
+            <span class="rank">01</span>
+          </div>
+          <div class="member">
+            <img src="static/img/avatar-1.svg" width="38" height="38" alt="" />
+            <div><span>Мария Белова</span><small>960 репутации</small></div>
+            <span class="rank">02</span>
+          </div>
+          <div class="member">
+            <img src="static/img/avatar-2.svg" width="38" height="38" alt="" />
+            <div><span>Денис Волков</span><small>845 репутации</small></div>
+            <span class="rank">03</span>
+          </div>
+          <div class="member">
+            <img src="static/img/avatar-3.svg" width="38" height="38" alt="" />
+            <div><span>Анна Ким</span><small>720 репутации</small></div>
+            <span class="rank">04</span>
+          </div>
+        </section>
+        <section class="community-note">
+          <span class="spark">✳</span>
+          <h2>Умнее — вместе.</h2>
+          <p>
+            Делитесь опытом, задавайте вопросы и помогайте другим разобраться в
+            ИИ.
+          </p>
+          <a href="ask.html">Начать обсуждение</a>
+        </section>
+      </aside>
+    </div>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="brand footer-brand" href="index.html"
+          >НейроФорум<span class="footer-dot">✳</span></a
+        ><span>Место для человеческих вопросов об ИИ.</span
+        ><span>Учебный проект · 2026</span>
+      </div>
+    </footer>
+  </body>
+</html>
