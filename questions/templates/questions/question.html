@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ question.title }} · НейроФорум{% endblock %}
+{% block scripts %}
+<script src="{% static 'core/js/centrifuge.min.js' %}" defer></script>
+<script src="{% static 'core/js/realtime.js' %}" defer></script>
+{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'questions:index' %}">Все обсуждения</a>
+<div class="detail-label eyebrow">ВОПРОС СООБЩЕСТВУ</div>
+<div id="detail-question">{% include 'questions/includes/question_card.html' with detail=True %}</div>
+<section id="answers" data-question="{{ question.pk }}" data-page="{{ page_obj.number }}"
+ data-token-url="{% url 'questions:connection_token' %}" data-ws-path="{{ websocket_path }}"
+ data-fragment-url="{% url 'questions:answer_fragment' question.pk 0 %}">
+  <p id="realtime-status" class="muted small" role="status"></p>
+  <div class="list-heading"><h2>Ответы · <span data-answer-total>{{ page_obj.paginator.count }}</span></h2><span class="muted small">Опыт сообщества</span></div>
+  <div id="answer-list">
+    {% for answer in page_obj %}{% include 'questions/includes/answer_card.html' %}
+    {% empty %}<p class="empty-state">Ответов пока нет. Поделитесь своим решением.</p>{% endfor %}
+  </div>
+  <div id="answer-pagination">{% include 'includes/pagination.html' %}</div>
+</section>
+{% include 'questions/includes/answer_form.html' %}
+{% endblock %}

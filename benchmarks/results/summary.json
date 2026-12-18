@@ -1,0 +1,160 @@
+{
+  "utc": "2026-12-18T18:58:00.162536+00:00",
+  "platform": "Linux-6.17.0-22-generic-x86_64-with-glibc2.39",
+  "requests_per_run": 5000,
+  "concurrency": 20,
+  "repeats": 3,
+  "document_bytes": 8192,
+  "compression": false,
+  "keepalive": false,
+  "checks": {
+    "nginx_static": {
+      "bytes": 8192,
+      "headers": {
+        "Server": "nginx/1.30.9",
+        "Date": "Fri, 18 Dec 2026 18:57:48 GMT",
+        "Content-Type": "text/html",
+        "Content-Length": "8192",
+        "Last-Modified": "Thu, 17 Dec 2026 15:30:36 GMT",
+        "Connection": "close",
+        "Vary": "Accept-Encoding",
+        "ETag": "\"6b24001c-2000\"",
+        "Expires": "Fri, 18 Dec 2026 19:57:48 GMT",
+        "Cache-Control": "max-age=3600",
+        "X-Content-Type-Options": "nosniff",
+        "Accept-Ranges": "bytes"
+      }
+    },
+    "gunicorn_static": {
+      "bytes": 8192,
+      "headers": {
+        "Server": "gunicorn",
+        "Date": "Fri, 18 Dec 2026 18:57:48 GMT",
+        "Connection": "close",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": "8192"
+      }
+    },
+    "gunicorn_dynamic": {
+      "bytes": 8192,
+      "headers": {
+        "Server": "gunicorn",
+        "Date": "Fri, 18 Dec 2026 18:57:48 GMT",
+        "Connection": "close",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": "8192",
+        "Cache-Control": "public, max-age=60",
+        "X-Generated-At": "1797620268530481098"
+      }
+    },
+    "nginx_proxy": {
+      "bytes": 8192,
+      "headers": {
+        "Server": "nginx/1.30.9",
+        "Date": "Fri, 18 Dec 2026 18:57:48 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": "8192",
+        "Connection": "close",
+        "Vary": "Accept-Encoding",
+        "Cache-Control": "public, max-age=60",
+        "X-Generated-At": "1797620268531515076"
+      }
+    },
+    "nginx_cache": {
+      "bytes": 8192,
+      "headers": {
+        "Server": "nginx/1.30.9",
+        "Date": "Fri, 18 Dec 2026 18:57:48 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": "8192",
+        "Connection": "close",
+        "Vary": "Accept-Encoding",
+        "Cache-Control": "public, max-age=60",
+        "X-Generated-At": "1797620268533537161",
+        "X-Cache": "MISS"
+      }
+    }
+  },
+  "runs": {
+    "nginx_static": [
+      {
+        "rps": 12725.4,
+        "mean_ms": 1.572
+      },
+      {
+        "rps": 14789.36,
+        "mean_ms": 1.352
+      },
+      {
+        "rps": 12371.15,
+        "mean_ms": 1.617
+      }
+    ],
+    "gunicorn_static": [
+      {
+        "rps": 6504.02,
+        "mean_ms": 3.075
+      },
+      {
+        "rps": 5986.32,
+        "mean_ms": 3.341
+      },
+      {
+        "rps": 5333.32,
+        "mean_ms": 3.75
+      }
+    ],
+    "gunicorn_dynamic": [
+      {
+        "rps": 7227.01,
+        "mean_ms": 2.767
+      },
+      {
+        "rps": 7112.0,
+        "mean_ms": 2.812
+      },
+      {
+        "rps": 3870.16,
+        "mean_ms": 5.168
+      }
+    ],
+    "nginx_proxy": [
+      {
+        "rps": 3548.03,
+        "mean_ms": 5.637
+      },
+      {
+        "rps": 4261.32,
+        "mean_ms": 4.693
+      },
+      {
+        "rps": 3363.4,
+        "mean_ms": 5.946
+      }
+    ],
+    "nginx_cache": [
+      {
+        "rps": 11680.01,
+        "mean_ms": 1.712
+      },
+      {
+        "rps": 16819.84,
+        "mean_ms": 1.189
+      },
+      {
+        "rps": 16257.2,
+        "mean_ms": 1.23
+      }
+    ]
+  },
+  "median_rps": {
+    "nginx_static": 12725.4,
+    "gunicorn_static": 5986.32,
+    "gunicorn_dynamic": 7112.0,
+    "nginx_proxy": 3548.03,
+    "nginx_cache": 16257.2
+  },
+  "static_vs_wsgi": 1.7892857142857141,
+  "static_nginx_vs_gunicorn": 2.125746702481658,
+  "cache_speedup": 4.582035664861909
+}

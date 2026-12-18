@@ -11,3 +11,17 @@ __pycache__/
 node_modules/
 dist/
 build/
+
+# Django runtime artifacts (app static sources remain tracked)
+venv/
+/media/
+/static/
+.pytest_cache/
+.coverage
+
+.env.*
+!.env.example
+/work/
+
+/uploads/*
+!/uploads/sample.css
